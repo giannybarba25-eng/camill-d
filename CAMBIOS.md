@@ -2,6 +2,13 @@
 
 Registro de los cambios del sitio CAMILL, del más reciente al más antiguo.
 
+## 2026-11-26 · TC1 Complementos
+
+- Favicon: `public/favicon.svg` enlazado en el `<head>`, más `favicon.ico`.
+- Ícono para Google: `public/icon-48.png`, `icon-96.png` e `icon-192.png` (cuadrados, múltiplos de 48 px) enlazados en el `<head>`.
+- Open Graph y Twitter Card en `Layout.astro`: título, descripción, URL e imagen `public/og-image.png` (1200 × 630).
+- `astro.config.mjs`: se agregó `site`, necesario para las URLs absolutas de Open Graph.
+
 ## 2026-11-12 · Cambio de marca a CAMILL e Inicio completo
 
 ### Pack

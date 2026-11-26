@@ -15,6 +15,10 @@ interface Props {
 }
 
 const { title, description = sitio.descripcion } = Astro.props;
+
+// Open Graph pide URLs absolutas: se arman con "site" de astro.config.mjs
+const urlActual = new URL(Astro.url.pathname, Astro.site);
+const urlImagen = new URL("/og-image.png", Astro.site);
 ---
 
 <!doctype html>
@@ -24,7 +28,33 @@ const { title, description = sitio.descripcion } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Favicon: SVG para navegadores modernos, PNG de 48 px y múltiplos para Google -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="shortcut icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="canonical" href={urlActual} />
+
+    <!-- Open Graph: vista previa al compartir el enlace -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={urlActual} />
+    <meta property="og:image" content={urlImagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="CAMILL: trajes de mujer en negro, rojo, blanco, azul y verde con botonería dorada"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={urlImagen} />
     <link
       rel="preload"
       href="/fonts/SpaceGrotesk-Variable.woff2"
