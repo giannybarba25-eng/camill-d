@@ -1,0 +1,27 @@
+---
+/*
+  Pie de página del sitio: créditos y redes sociales.
+  Fondo negro con una línea roja arriba.
+*/
+import { sitio } from "../datos/sitio";
+---
+
+<footer class="border-t-2 border-rojo bg-negro">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <p class="text-sm text-gris">{sitio.pie}</p>
+    <ul class="flex flex-wrap gap-6 font-display text-lg tracking-widest">
+      {sitio.redes.map((red) => (
+        <li>
+          <a
+            href={red.href}
+            class="text-blanco transition hover:text-rojo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {red.nombre}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,82 @@
+---
+/*
+  Colección de trajes de mujer: tarjetas rojas con foto y descripción.
+  Se usa en el Inicio (con botón hacia /mujer) y en la página Mujer (sin botón).
+  Los datos de cada traje viven en la lista `trajes` y se recorren con map().
+*/
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+import negro from "../../assets/mujer-traje-negro.png";
+import rojo from "../../assets/mujer-traje-rojo.png";
+import blanco from "../../assets/mujer-traje-blanco.png";
+import azul from "../../assets/mujer-traje-azul.png";
+import verde from "../../assets/mujer-traje-verde.png";
+
+interface Props {
+  titulo?: string;
+  conBoton?: boolean;
+}
+
+const { titulo = "Trajes de mujer", conBoton = true } = Astro.props;
+
+const trajes = [
+  {
+    nombre: "Negro absoluto",
+    texto: "Blazer entallado y pantalón recto con cinturón de hebilla dorada.",
+    foto: negro,
+    alt: "Traje CAMILL de mujer en negro con blazer entallado, collar dorado y cinturón con hebilla en forma de C.",
+  },
+  {
+    nombre: "Rojo CAMILL",
+    texto: "El color de la casa, con solapa en punta y botones dorados.",
+    foto: rojo,
+    alt: "Traje CAMILL de mujer en rojo intenso con botones dorados, cinturón negro y bolso rojo a juego.",
+  },
+  {
+    nombre: "Blanco marfil",
+    texto: "Luminoso y limpio para eventos de día y ceremonias.",
+    foto: blanco,
+    alt: "Traje CAMILL de mujer en blanco con blusa a juego, botonería dorada y bolso blanco con el logo.",
+  },
+  {
+    nombre: "Azul real",
+    texto: "Un azul profundo que funciona en la oficina y en la noche.",
+    foto: azul,
+    alt: "Traje CAMILL de mujer en azul real con blazer cruzado, collar dorado y cinturón de hebilla en C.",
+  },
+  {
+    nombre: "Verde esmeralda",
+    texto: "Para quien quiere destacar con un tono distinto.",
+    foto: verde,
+    alt: "Traje CAMILL de mujer en verde esmeralda con botones dorados y bolso verde con el logo.",
+  },
+];
+---
+
+<Seccion
+  id="mujer"
+  etiqueta="Colección"
+  titulo={titulo}
+  intro="Cinco colores, un mismo corte: blazer entallado, pantalón recto y detalles dorados con el monograma CAMILL."
+>
+  <ul class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-5" data-revelar-cascada>
+    {trajes.map((traje) => (
+      <li class="overflow-hidden rounded-camill border border-rojo bg-rojo shadow-suave transition duration-200 hover:-translate-y-1 hover:shadow-suave-lg motion-reduce:hover:translate-y-0">
+        <Image src={traje.foto} alt={traje.alt} class="aspect-[2/3] w-full object-cover" />
+        <div class="p-5">
+          <h3 class="text-2xl">{traje.nombre}</h3>
+          <p class="mt-2 text-sm text-blanco/90">{traje.texto}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  {conBoton && (
+    <div class="mt-10">
+      <Boton href="/mujer" variante="secundario">
+        Ver colección mujer
+      </Boton>
+    </div>
+  )}
+</Seccion>

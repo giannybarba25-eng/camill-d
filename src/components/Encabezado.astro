@@ -1,0 +1,62 @@
+---
+/*
+  Encabezado fijo del sitio: logo, menú de navegación y botón de cita.
+  En computadora el menú se ve en barra horizontal; en celular se despliega con <details>.
+*/
+import { Image } from "astro:assets";
+import Boton from "./ui/Boton.astro";
+import logo from "../assets/camill-logo.png";
+import { sitio } from "../datos/sitio";
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-gris-oscuro bg-negro/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="flex items-center">
+      <Image src={logo} alt="CAMILL, moda de diseñador" class="h-11 w-auto" loading="eager" />
+    </a>
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-8 font-display text-lg tracking-widest">
+        {sitio.menu.map((enlace) => (
+          <li>
+            <a href={enlace.href} class="text-blanco transition hover:text-rojo">
+              {enlace.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:block">
+        <Boton href="/contacto">Agendar cita</Boton>
+      </div>
+
+      <details class="md:hidden">
+        <summary class="cursor-pointer list-none rounded-camill border border-blanco px-4 py-2 font-display text-lg tracking-widest text-blanco">
+          Menú
+        </summary>
+        <nav
+          aria-label="Principal móvil"
+          class="absolute top-full right-0 left-0 border-b border-gris-oscuro bg-negro"
+        >
+          <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
+            {sitio.menu.map((enlace) => (
+              <li>
+                <a
+                  href={enlace.href}
+                  class="block rounded-camill px-3 py-2 font-display text-xl tracking-widest text-blanco transition hover:bg-rojo"
+                >
+                  {enlace.texto}
+                </a>
+              </li>
+            ))}
+            <li class="pt-2">
+              <Boton href="/contacto">Agendar cita</Boton>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

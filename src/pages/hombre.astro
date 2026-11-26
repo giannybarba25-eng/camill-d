@@ -1,0 +1,22 @@
+---
+/*
+  Página Hombre (ruta "/hombre").
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraPagina from "../components/ui/CabeceraPagina.astro";
+import ColeccionHombre from "../components/inicio/ColeccionHombre.astro";
+import LlamadoCita from "../components/inicio/LlamadoCita.astro";
+---
+
+<Layout
+  title="Trajes de hombre | CAMILL"
+  description="Trajes y esmoquin CAMILL de hombre con camisa al tono, pañuelo de bolsillo y botonería dorada."
+>
+  <CabeceraPagina
+    etiqueta="Colección hombre"
+    titulo="Trajes de hombre"
+    texto="Del esmoquin negro a los colores de la casa, con camisa al tono y pañuelo de bolsillo."
+  />
+  <ColeccionHombre titulo="Modelos disponibles" conBoton={false} />
+  <LlamadoCita />
+</Layout>

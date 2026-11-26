@@ -1,0 +1,22 @@
+---
+/*
+  Página de inicio (ruta "/").
+  Solo importa el Layout y ordena las secciones; cada sección es un componente.
+*/
+import Layout from "../layouts/Layout.astro";
+import Portada from "../components/inicio/Portada.astro";
+import ColeccionMujer from "../components/inicio/ColeccionMujer.astro";
+import ColeccionHombre from "../components/inicio/ColeccionHombre.astro";
+import LineaCasual from "../components/inicio/LineaCasual.astro";
+import Distintivos from "../components/inicio/Distintivos.astro";
+import LlamadoCita from "../components/inicio/LlamadoCita.astro";
+---
+
+<Layout title="CAMILL | Moda de diseñador">
+  <Portada />
+  <ColeccionMujer />
+  <ColeccionHombre />
+  <LineaCasual />
+  <Distintivos />
+  <LlamadoCita />
+</Layout>

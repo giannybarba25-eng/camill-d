@@ -1,0 +1,81 @@
+---
+/*
+  Colección de trajes de hombre: tarjetas rojas con foto y descripción.
+  Se usa en el Inicio (con botón hacia /hombre) y en la página Hombre (sin botón).
+*/
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+import negro from "../../assets/hombre-traje-negro.png";
+import rojo from "../../assets/hombre-traje-rojo.png";
+import azul from "../../assets/hombre-traje-azul.png";
+import verde from "../../assets/hombre-traje-verde.png";
+import crema from "../../assets/hombre-traje-crema.png";
+
+interface Props {
+  titulo?: string;
+  conBoton?: boolean;
+}
+
+const { titulo = "Trajes de hombre", conBoton = true } = Astro.props;
+
+const trajes = [
+  {
+    nombre: "Esmoquin negro",
+    texto: "Solapa satinada y camisa negra para la noche.",
+    foto: negro,
+    alt: "Esmoquin CAMILL negro con solapa satinada y camisa negra sobre un maniquí, frente a una pared de mármol con el logo dorado.",
+  },
+  {
+    nombre: "Rojo carmín",
+    texto: "Traje completo en rojo con camisa al tono y pañuelo.",
+    foto: rojo,
+    alt: "Traje CAMILL de hombre en rojo carmín con camisa roja, pañuelo de bolsillo y reloj dorado sobre un maniquí.",
+  },
+  {
+    nombre: "Azul cobalto",
+    texto: "Corte slim con camisa azul y cinturón de hebilla en C.",
+    foto: azul,
+    alt: "Traje CAMILL de hombre en azul cobalto con camisa azul y cinturón de hebilla dorada en una boutique de lujo.",
+  },
+  {
+    nombre: "Verde esmeralda",
+    texto: "El verde de la casa en versión masculina.",
+    foto: verde,
+    alt: "Traje CAMILL de hombre en verde esmeralda con camisa verde y pañuelo de bolsillo sobre un maniquí.",
+  },
+  {
+    nombre: "Crema",
+    texto: "Tono claro con camisa blanca para eventos de día.",
+    foto: crema,
+    alt: "Traje CAMILL de hombre en color crema con camisa blanca y pañuelo de bolsillo en una boutique.",
+  },
+];
+---
+
+<Seccion
+  id="hombre"
+  etiqueta="Colección"
+  titulo={titulo}
+  intro="Trajes con camisa al tono, pañuelo de bolsillo y botonería dorada: del esmoquin clásico a los colores de la casa."
+>
+  <ul class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-5" data-revelar-cascada>
+    {trajes.map((traje) => (
+      <li class="overflow-hidden rounded-camill border border-rojo bg-rojo shadow-suave transition duration-200 hover:-translate-y-1 hover:shadow-suave-lg motion-reduce:hover:translate-y-0">
+        <Image src={traje.foto} alt={traje.alt} class="aspect-[2/3] w-full object-cover" />
+        <div class="p-5">
+          <h3 class="text-2xl">{traje.nombre}</h3>
+          <p class="mt-2 text-sm text-blanco/90">{traje.texto}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  {conBoton && (
+    <div class="mt-10">
+      <Boton href="/hombre" variante="secundario">
+        Ver colección hombre
+      </Boton>
+    </div>
+  )}
+</Seccion>

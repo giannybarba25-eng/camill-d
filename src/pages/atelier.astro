@@ -1,0 +1,22 @@
+---
+/*
+  Página Atelier (ruta "/atelier").
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraPagina from "../components/ui/CabeceraPagina.astro";
+import Distintivos from "../components/inicio/Distintivos.astro";
+import LlamadoCita from "../components/inicio/LlamadoCita.astro";
+---
+
+<Layout
+  title="Atelier y sastrería a medida | CAMILL"
+  description="En el atelier CAMILL ajustamos cada traje a tus medidas, con detalles dorados y prueba personalizada en boutique."
+>
+  <CabeceraPagina
+    etiqueta="Atelier"
+    titulo="Sastrería a medida"
+    texto="Cada traje CAMILL se termina en el atelier: medidas, ajustes y una prueba con asesoría personal."
+  />
+  <Distintivos />
+  <LlamadoCita />
+</Layout>

@@ -1,0 +1,26 @@
+---
+/*
+  Contenedor reutilizable: la "tarjeta roja" de CAMILL.
+  Da a su contenido fondo rojo, esquinas de 16 px, borde fino y sombra suave.
+
+  Uso:
+    <Contenedor>
+      ...contenido...
+    </Contenedor>
+*/
+
+interface Props {
+  class?: string;
+}
+
+const { class: clase = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "rounded-camill border border-rojo bg-rojo p-6 text-blanco shadow-suave transition duration-200 hover:shadow-suave-lg sm:p-8",
+    clase,
+  ]}
+>
+  <slot />
+</div>

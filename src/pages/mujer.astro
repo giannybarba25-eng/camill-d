@@ -1,0 +1,22 @@
+---
+/*
+  Página Mujer (ruta "/mujer").
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraPagina from "../components/ui/CabeceraPagina.astro";
+import ColeccionMujer from "../components/inicio/ColeccionMujer.astro";
+import LlamadoCita from "../components/inicio/LlamadoCita.astro";
+---
+
+<Layout
+  title="Trajes de mujer | CAMILL"
+  description="Trajes CAMILL de mujer en negro, rojo, blanco, azul y verde, con blazer entallado y detalles dorados."
+>
+  <CabeceraPagina
+    etiqueta="Colección mujer"
+    titulo="Trajes de mujer"
+    texto="Blazer entallado, pantalón recto y botonería dorada en cinco colores de la casa."
+  />
+  <ColeccionMujer titulo="Modelos disponibles" conBoton={false} />
+  <LlamadoCita />
+</Layout>

@@ -1,0 +1,109 @@
+/*
+  Hoja de estilos global de CAMILL.
+  Aquí viven las decisiones de diseño: tipografías, colores y sombras.
+  Los componentes usan las clases que salen de estos tokens (bg-negro, text-blanco, bg-rojo...).
+*/
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   1. Tipografías locales (copiadas de pack/fuentes a public/fonts)
+   --------------------------------------------------------------- */
+
+/* Títulos y frases destacadas */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Etiquetas, menú y botones */
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/fonts/bebas-neue-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Párrafos y descripciones */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   2. Tokens de diseño: paleta CAMILL (negro, rojo y blanco)
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+
+  --color-negro: #000000; /* fondo general */
+  --color-rojo: #c1121f; /* tarjetas, botón principal y resaltados */
+  --color-rojo-oscuro: #9b0e19; /* hover del botón principal */
+  --color-blanco: #ffffff; /* texto principal y texto sobre rojo */
+  --color-gris: #d9d9d9; /* texto secundario (legible sobre negro y sobre rojo) */
+  --color-gris-oscuro: #3a3a3a; /* bordes y separadores */
+
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Bebas Neue", Impact, ui-sans-serif, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-camill: 16px;
+
+  --shadow-suave: 0 4px 16px 0 rgba(193, 18, 31, 0.15);
+  --shadow-suave-lg: 0 8px 28px 0 rgba(193, 18, 31, 0.3);
+}
+
+/* ---------------------------------------------------------------
+   3. Estilos base
+   --------------------------------------------------------------- */
+
+@layer base {
+  html {
+    @apply bg-negro font-sans text-blanco antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-rojo text-blanco;
+  }
+
+  /* Foco visible en blanco: se ve sobre negro y sobre rojo */
+  :focus-visible {
+    outline: 3px solid var(--color-blanco);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Animaciones de revelado */
+  html.animar [data-revelar],
+  html.animar [data-revelar-cascada] > * {
+    opacity: 0;
+  }
+}

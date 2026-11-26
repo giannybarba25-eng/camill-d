@@ -1,0 +1,20 @@
+---
+/*
+  Página Contacto (ruta "/contacto").
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraPagina from "../components/ui/CabeceraPagina.astro";
+import DatosContacto from "../components/contacto/DatosContacto.astro";
+---
+
+<Layout
+  title="Citas y contacto | CAMILL"
+  description="Agenda tu prueba en la boutique CAMILL: escríbenos con el traje que te interesa y la fecha de tu evento."
+>
+  <CabeceraPagina
+    etiqueta="Contacto"
+    titulo="Agenda tu prueba"
+    texto="Escríbenos con el modelo que te gusta y te confirmamos día y hora en la boutique."
+  />
+  <DatosContacto />
+</Layout>
