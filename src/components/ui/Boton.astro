@@ -10,10 +10,11 @@ interface Props {
   href?: string;
   variante?: "primario" | "secundario";
   type?: "button" | "submit";
+  externo?: boolean; // abre en otra pestaña (WhatsApp, redes)
   class?: string;
 }
 
-const { href, variante = "primario", type = "button", class: clase } = Astro.props;
+const { href, variante = "primario", type = "button", externo = false, class: clase } = Astro.props;
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-camill border px-6 py-3 font-display text-lg tracking-widest text-blanco shadow-suave transition duration-200 hover:-translate-y-0.5 hover:shadow-suave-lg active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
@@ -25,7 +26,12 @@ const variantes = {
 ---
 
 {href ? (
-  <a href={href} class:list={[base, variantes[variante], clase]}>
+  <a
+    href={href}
+    class:list={[base, variantes[variante], clase]}
+    target={externo ? "_blank" : undefined}
+    rel={externo ? "noopener noreferrer" : undefined}
+  >
     <slot />
   </a>
 ) : (

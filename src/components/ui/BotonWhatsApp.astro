@@ -1,0 +1,40 @@
+---
+/*
+  Botón flotante de WhatsApp: siempre visible abajo a la derecha.
+  Abre el chat de CAMILL con un mensaje ya escrito.
+*/
+import { enlaceWhatsApp, contactoConfigurado } from "../../datos/sitio";
+
+const enlace = enlaceWhatsApp("Hola CAMILL, quisiera más información sobre sus trajes.");
+---
+
+<a
+  href={enlace}
+  target={contactoConfigurado.whatsapp ? "_blank" : undefined}
+  rel={contactoConfigurado.whatsapp ? "noopener noreferrer" : undefined}
+  aria-label={
+    contactoConfigurado.whatsapp
+      ? "Escribir a CAMILL por WhatsApp"
+      : "Preparar una consulta para CAMILL"
+  }
+  class="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border border-blanco bg-rojo px-4 py-3 font-display text-lg tracking-widest text-blanco shadow-suave-lg transition duration-200 hover:-translate-y-0.5 hover:bg-rojo-oscuro motion-reduce:transition-none sm:right-6 sm:bottom-6"
+>
+  <svg
+    viewBox="0 0 24 24"
+    class="size-6"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5Z"></path>
+    <path
+      d="M8.6 9.2c.3 2.6 2.7 5 5.2 5.4l1.4-1.2-1.9-1.1-.9.7a4.4 4.4 0 0 1-1.9-1.9l.7-.9-1.1-1.9-1.5 0.9Z"
+      fill="currentColor"
+      stroke="none"
+    ></path>
+  </svg>
+  <span class="hidden sm:inline">{contactoConfigurado.whatsapp ? "WhatsApp" : "Consultar"}</span>
+</a>

@@ -1,0 +1,157 @@
+---
+/*
+  Formulario para agendar una prueba en la boutique.
+  Funciona sin servidor: arma el mensaje y abre WhatsApp o el correo (ver scripts/formulario.ts).
+  `Astro.props` no se usa: los datos salen de sitio.ts y trajes.ts.
+*/
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+import { sitio, contactoConfigurado } from "../../datos/sitio";
+import { trajesMujer, trajesHombre } from "../../datos/trajes";
+
+const campo =
+  "mt-2 w-full rounded-camill border border-gris-oscuro bg-negro px-4 py-3 text-blanco placeholder:text-gris/70 focus:border-blanco";
+const etiqueta = "block font-display text-lg tracking-widest text-blanco";
+---
+
+<Seccion
+  id="cita"
+  etiqueta="Reserva"
+  titulo="Solicita tu cita"
+  intro="Completa tus datos y prepara tu solicitud. Cuando CAMILL configure sus canales oficiales, podrás abrir WhatsApp o tu correo con el mensaje listo."
+>
+  <form
+    data-formulario-cita
+    data-whatsapp={sitio.whatsapp}
+    data-correo={sitio.correo}
+    data-whatsapp-configurado={String(contactoConfigurado.whatsapp)}
+    data-correo-configurado={String(contactoConfigurado.correo)}
+    class="grid gap-6 rounded-camill border border-gris-oscuro p-6 sm:grid-cols-2 sm:p-8"
+  >
+    <div>
+      <label for="nombre" class={etiqueta}>
+        Nombre
+      </label>
+      <input
+        id="nombre"
+        name="nombre"
+        type="text"
+        required
+        autocomplete="name"
+        class={campo}
+        placeholder="Tu nombre y apellido"
+      />
+    </div>
+
+    <div>
+      <label for="telefono" class={etiqueta}>
+        Teléfono / WhatsApp
+      </label>
+      <input
+        id="telefono"
+        name="telefono"
+        type="tel"
+        required
+        autocomplete="tel"
+        inputmode="tel"
+        pattern="[0-9+ ()\-]{7,}"
+        class={campo}
+        placeholder="099 123 4567"
+      />
+    </div>
+
+    <div>
+      <label for="traje" class={etiqueta}>
+        Traje que te interesa
+      </label>
+      <select id="traje" name="traje" required class={campo}>
+        <option value="" disabled selected>
+          Elige un modelo
+        </option>
+        <optgroup label="Mujer">
+          {trajesMujer.map((t) => (
+            <option value={`Mujer · ${t.nombre}`}>{t.nombre}</option>
+          ))}
+        </optgroup>
+        <optgroup label="Hombre">
+          {trajesHombre.map((t) => (
+            <option value={`Hombre · ${t.nombre}`}>{t.nombre}</option>
+          ))}
+        </optgroup>
+        <option value="Línea casual">Línea casual</option>
+        <option value="Aún no lo sé, quiero asesoría">Aún no lo sé, quiero asesoría</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="evento" class={etiqueta}>
+        Tipo de evento
+      </label>
+      <select id="evento" name="evento" required class={campo}>
+        <option value="" disabled selected>
+          Elige una ocasión
+        </option>
+        <option>Boda o ceremonia</option>
+        <option>Trabajo u oficina</option>
+        <option>Graduación</option>
+        <option>Fiesta o gala</option>
+        <option>Otro</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="fecha" class={etiqueta}>
+        Fecha preferida
+      </label>
+      <input id="fecha" name="fecha" type="date" class={campo} />
+    </div>
+
+    <div>
+      <label for="horario" class={etiqueta}>
+        Horario
+      </label>
+      <select id="horario" name="horario" required class={campo}>
+        <option>Mañana (10:00 a 13:00)</option>
+        <option>Tarde (14:00 a 19:00)</option>
+      </select>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="mensaje" class={etiqueta}>
+        Mensaje (opcional)
+      </label>
+      <textarea
+        id="mensaje"
+        name="mensaje"
+        rows="4"
+        class={campo}
+        placeholder="Talla aproximada, fecha del evento, detalles que quieras ajustar..."
+      ></textarea>
+    </div>
+
+    <div class="flex flex-wrap gap-4 sm:col-span-2">
+      <Boton type="submit" class="cursor-pointer">
+        {contactoConfigurado.whatsapp ? "Enviar por WhatsApp" : "Preparar solicitud"}
+      </Boton>
+      <button
+        type="submit"
+        name="accion"
+        value="correo"
+        class="inline-flex cursor-pointer items-center justify-center rounded-camill border border-blanco bg-negro px-6 py-3 font-display text-lg tracking-widest text-blanco shadow-suave transition duration-200 hover:-translate-y-0.5 hover:bg-gris-oscuro motion-reduce:transition-none"
+      >
+        {contactoConfigurado.correo ? "Enviar por correo" : "Preparar para correo"}
+      </button>
+    </div>
+
+    <p class="text-gris sm:col-span-2" role="status" aria-live="polite" data-estado-cita>
+      Al completar tus datos podrás abrir el canal configurado. Si todavía no hay contactos
+      oficiales, podrás copiar la solicitud para enviarla cuando estén habilitados.
+    </p>
+  </form>
+
+  <script>
+    import { iniciarFormularioCita } from "../../scripts/formulario";
+
+    iniciarFormularioCita();
+  </script>
+</Seccion>

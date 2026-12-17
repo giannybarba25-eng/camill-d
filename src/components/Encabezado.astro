@@ -1,12 +1,18 @@
 ---
 /*
-  Encabezado fijo del sitio: logo, menú de navegación y botón de cita.
-  En computadora el menú se ve en barra horizontal; en celular se despliega con <details>.
+  Encabezado fijo CAMILL: logo, navegación y botón de cita.
 */
 import { Image } from "astro:assets";
 import Boton from "./ui/Boton.astro";
 import logo from "../assets/camill-logo.png";
 import { sitio } from "../datos/sitio";
+
+const menu = sitio?.menu ?? [
+  { texto: "Inicio", href: "/" },
+  { texto: "Colecciones", href: "/colecciones" },
+  { texto: "Nosotros", href: "/nosotros" },
+  { texto: "Contacto", href: "/contacto" },
+];
 ---
 
 <header class="fixed inset-x-0 top-0 z-50 border-b border-gris-oscuro bg-negro/95 backdrop-blur">
@@ -17,9 +23,16 @@ import { sitio } from "../datos/sitio";
 
     <nav aria-label="Principal" class="hidden md:block">
       <ul class="flex items-center gap-8 font-display text-lg tracking-widest">
-        {sitio.menu.map((enlace) => (
+        {menu.map((enlace) => (
           <li>
-            <a href={enlace.href} class="text-blanco transition hover:text-rojo">
+            <a
+              href={enlace.href}
+              aria-current={Astro.url.pathname === enlace.href ? "page" : undefined}
+              class:list={[
+                "text-blanco transition hover:text-rojo",
+                Astro.url.pathname === enlace.href && "text-rojo",
+              ]}
+            >
               {enlace.texto}
             </a>
           </li>
@@ -32,20 +45,24 @@ import { sitio } from "../datos/sitio";
         <Boton href="/contacto">Agendar cita</Boton>
       </div>
 
-      <details class="md:hidden">
+      <details class="relative md:hidden">
         <summary class="cursor-pointer list-none rounded-camill border border-blanco px-4 py-2 font-display text-lg tracking-widest text-blanco">
           Menú
         </summary>
         <nav
           aria-label="Principal móvil"
-          class="absolute top-full right-0 left-0 border-b border-gris-oscuro bg-negro"
+          class="absolute top-full right-0 left-0 min-w-64 border-b border-gris-oscuro bg-negro"
         >
           <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
-            {sitio.menu.map((enlace) => (
+            {menu.map((enlace) => (
               <li>
                 <a
                   href={enlace.href}
-                  class="block rounded-camill px-3 py-2 font-display text-xl tracking-widest text-blanco transition hover:bg-rojo"
+                  aria-current={Astro.url.pathname === enlace.href ? "page" : undefined}
+                  class:list={[
+                    "block rounded-camill px-3 py-2 font-display text-xl tracking-widest text-blanco transition hover:bg-rojo",
+                    Astro.url.pathname === enlace.href && "bg-rojo",
+                  ]}
                 >
                   {enlace.texto}
                 </a>

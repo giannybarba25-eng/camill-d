@@ -3,12 +3,37 @@
   Pie de página del sitio: créditos y redes sociales.
   Fondo negro con una línea roja arriba.
 */
-import { sitio } from "../datos/sitio";
+import { sitio, enlaceWhatsApp, contactoConfigurado } from "../datos/sitio";
 ---
 
 <footer class="border-t-2 border-rojo bg-negro">
   <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-    <p class="text-sm text-gris">{sitio.pie}</p>
+    <div class="text-sm text-gris">
+      <p>{sitio.pie}</p>
+      {(contactoConfigurado.correo || contactoConfigurado.whatsapp) && (
+        <p class="mt-1">
+          {contactoConfigurado.correo && (
+            <a
+              href={`mailto:${sitio.correo}`}
+              class="underline underline-offset-4 hover:text-blanco"
+            >
+              {sitio.correo}
+            </a>
+          )}
+          {contactoConfigurado.correo && contactoConfigurado.whatsapp && " · "}
+          {contactoConfigurado.whatsapp && (
+            <a
+              href={enlaceWhatsApp("Hola CAMILL, quisiera más información.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline underline-offset-4 hover:text-blanco"
+            >
+              WhatsApp
+            </a>
+          )}
+        </p>
+      )}
+    </div>
     <ul class="flex flex-wrap gap-6 font-display text-lg tracking-widest">
       {sitio.redes.map((red) => (
         <li>

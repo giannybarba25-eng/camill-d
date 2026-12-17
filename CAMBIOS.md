@@ -2,6 +2,35 @@
 
 Registro de los cambios del sitio CAMILL, del más reciente al más antiguo.
 
+## 2026-12-03 · Revisión E1 y preparación profesional
+
+- Los datos de contacto y redes ya no usan teléfonos, correos, direcciones o perfiles ficticios. Se configuran desde `.env` (plantilla `.env.example`).
+- Los botones de consulta llevan al formulario interno mientras no exista un WhatsApp real; cuando se configura, abren el chat con el mensaje preparado.
+- El formulario preselecciona el modelo y mensaje cuando se llega desde una ficha de producto. Si no hay canal oficial, valida y permite copiar la solicitud; informa claramente que no se ha enviado.
+- El correo, teléfono, mapa y perfiles sociales solo se muestran cuando tienen datos reales configurados.
+- Canonical y URLs Open Graph/Twitter solo se generan al definir `PUBLIC_SITE_URL`, evitando publicar un dominio ficticio.
+- Menú con `aria-current` para identificar la página activa; fecha mínima del formulario calculada en hora local.
+- Requisito de Node actualizado a 22.19.0 o superior por compatibilidad con dependencias del lockfile.
+
+## 2026-12-03 · E1 Truco + ajustes
+
+### Truco: zoom out en las fotos
+
+- Nuevo atributo `data-zoom-out` (en `src/scripts/animaciones.ts`): la foto empieza ampliada y se aleja hasta su tamaño real mientras haces scroll. Respeta `prefers-reduced-motion`.
+- Aplicado en la portada, las 10 tarjetas de trajes (mujer y hombre) y la línea casual.
+- Las tarjetas también hacen un zoom suave al pasar el mouse.
+
+### Ajustes y funcionalidades reales
+
+- `src/datos/sitio.ts`: WhatsApp, correo, teléfono, dirección, mapa y redes en un solo lugar, más las funciones `enlaceWhatsApp()` y `enlaceCorreo()`.
+- `src/datos/trajes.ts`: catálogo de trajes compartido por las tarjetas y el formulario.
+- Cada tarjeta de traje tiene el botón "Pedir por WhatsApp" con el nombre del traje en el mensaje.
+- Botón flotante de WhatsApp en todas las páginas (`ui/BotonWhatsApp.astro`).
+- Contacto: botones de WhatsApp, correo, llamar y "Cómo llegar" (Google Maps).
+- Nuevo formulario de cita (`contacto/FormularioCita.astro` + `scripts/formulario.ts`): valida los campos y abre WhatsApp o el correo con la solicitud lista.
+- Pie de página con correo y WhatsApp; llamado a cita con botón de WhatsApp; línea casual con botón de consulta.
+- `Boton.astro`: nueva opción `externo` (abre en otra pestaña).
+
 ## 2026-11-26 · TC1 Complementos
 
 - Favicon: `public/favicon.svg` enlazado en el `<head>`, más `favicon.ico`.

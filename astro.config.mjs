@@ -1,12 +1,12 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-
+import { loadEnv } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
-// https://astro.build/config
+const env = loadEnv("development", ".", "");
+
 export default defineConfig({
-  // Cambia por la URL real donde publiques el sitio (la usan Open Graph y canonical)
-  site: "https://camill.example",
+  site: env.PUBLIC_SITE_URL || undefined,
   vite: {
     plugins: [tailwindcss()],
   },

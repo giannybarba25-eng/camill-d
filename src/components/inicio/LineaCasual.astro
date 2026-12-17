@@ -4,6 +4,8 @@
 */
 import { Image } from "astro:assets";
 import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+import { enlaceWhatsApp, contactoConfigurado } from "../../datos/sitio";
 import casual from "../../assets/linea-casual.png";
 
 const prendas = ["Polos", "Camisetas", "Hoodies", "Conjuntos deportivos"];
@@ -11,12 +13,13 @@ const prendas = ["Polos", "Camisetas", "Hoodies", "Conjuntos deportivos"];
 
 <Seccion id="casual" etiqueta="Día a día">
   <div class="grid gap-10 md:grid-cols-2 md:items-center">
-    <Image
-      src={casual}
-      alt="Collage de ocho fotos de hombres y mujeres con prendas casuales CAMILL: polos, camisetas, hoodie negro, vestido negro y conjuntos deportivos en beige."
-      class="w-full rounded-camill border border-gris-oscuro"
-      data-revelar
-    />
+    <div class="overflow-hidden rounded-camill" data-revelar data-zoom-out>
+      <Image
+        src={casual}
+        alt="Collage de ocho fotos de hombres y mujeres con prendas casuales CAMILL: polos, camisetas, hoodie negro, vestido negro y conjuntos deportivos en beige."
+        class="w-full rounded-camill border border-gris-oscuro"
+      />
+    </div>
 
     <div data-revelar>
       <h2 class="text-4xl leading-tight md:text-6xl">Línea casual</h2>
@@ -24,6 +27,16 @@ const prendas = ["Polos", "Camisetas", "Hoodies", "Conjuntos deportivos"];
         El mismo cuidado de nuestros trajes, en prendas para todos los días. Básicos en negro,
         blanco y beige con el monograma CAMILL bordado.
       </p>
+      <div class="mt-8">
+        <Boton
+          href={enlaceWhatsApp(
+            "Hola CAMILL, quiero conocer su línea casual (polos, camisetas, hoodies y conjuntos deportivos).",
+          )}
+          externo={contactoConfigurado.whatsapp}
+        >
+          Consultar línea casual
+        </Boton>
+      </div>
       <ul class="mt-8 grid grid-cols-2 gap-3">
         {prendas.map((prenda) => (
           <li class="rounded-camill border border-rojo bg-rojo px-4 py-3 text-center font-display text-lg tracking-widest">

@@ -11,7 +11,7 @@ Astro 7 + Tailwind CSS 4 + Motion 14, con estilo brutalista, tipografías locale
 | 3   | **Node.js LTS** (incluye `npm`) | Ejecutar Astro e instalar paquetes         | https://nodejs.org (botón **LTS**) |
 | 4   | **Git**                         | Puntos de restauración (deshacer) de Cline | https://git-scm.com/downloads      |
 
-Funciona con Node 22, 24 o 26: descarga la que diga **LTS**. En Mac, Git se instala solo: la primera vez que escribas `git` en la terminal, macOS ofrece instalar las "herramientas de línea de comandos"; acepta. No hace falta Homebrew ni gestores de versiones de Node (nvm, fnm).
+Requiere Node.js **22.19.0 o superior** (Node 24 LTS también funciona): descarga la versión **LTS**. En Mac, Git se instala solo: la primera vez que escribas `git` en la terminal, macOS ofrece instalar las "herramientas de línea de comandos"; acepta. No hace falta Homebrew ni gestores de versiones de Node (nvm, fnm).
 
 **Extensiones de VS Code.** Al abrir esta carpeta, VS Code te ofrecerá instalarlas (botón **Install**). Si no aparece el aviso, búscalas en el panel de extensiones (`Ctrl+Shift+X` / `Cmd+Shift+X`):
 
@@ -68,6 +68,16 @@ Esto dura mientras esa terminal esté abierta. Si abres otra, repite el paso 3.
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
+
+## Configurar los canales oficiales de CAMILL
+
+1. Copia `.env.example` y crea un archivo llamado `.env` en la raíz del proyecto.
+2. Completa únicamente datos reales: WhatsApp internacional (Ecuador: `593` + número, sin el 0 inicial), correo, teléfono, dirección, mapa y perfiles sociales.
+3. Si todavía no tienes redes o canales, deja esos valores vacíos. El sitio no mostrará perfiles inventados y los formularios permitirán preparar/copiar la solicitud.
+4. No compartas ni subas `.env` a GitHub. El archivo está excluido por `.gitignore`.
+5. Cuando tengas un dominio, completa `PUBLIC_SITE_URL` con la URL pública HTTPS para activar canonical y tarjetas sociales con URL absoluta.
+
+**Importante:** el formulario está preparado para abrir WhatsApp o el correo con el mensaje listo; no almacena solicitudes en una base de datos ni las envía automáticamente. Para reservas y almacenamiento centralizado se necesitaría conectar un servicio backend.
 
 ## 1. Abrir el proyecto
 

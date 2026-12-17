@@ -1,11 +1,12 @@
 ---
 /*
-  Datos de contacto: correo, horario y redes, en dos tarjetas rojas.
+  Datos de contacto de CAMILL: WhatsApp, correo, teléfono, boutique y redes.
+  Cada botón hace algo real: abre WhatsApp, el correo, el marcador del teléfono o el mapa.
 */
 import Seccion from "../ui/Seccion.astro";
 import Contenedor from "../ui/Contenedor.astro";
 import Boton from "../ui/Boton.astro";
-import { sitio } from "../../datos/sitio";
+import { sitio, enlaceWhatsApp, enlaceCorreo, contactoConfigurado } from "../../datos/sitio";
 ---
 
 <Seccion id="datos">
@@ -15,34 +16,74 @@ import { sitio } from "../../datos/sitio";
       <p class="mt-3 text-blanco/90">
         Cuéntanos qué traje te interesa, tu talla aproximada y la fecha de tu evento.
       </p>
-      <p class="mt-4 font-display text-xl tracking-widest">{sitio.correo}</p>
-      <div class="mt-6">
-        <Boton href={`mailto:${sitio.correo}`} variante="secundario">
-          Enviar correo
-        </Boton>
+      {contactoConfigurado.whatsapp && (
+        <p class="mt-4 font-display text-xl tracking-widest">+{sitio.whatsapp}</p>
+      )}
+      {contactoConfigurado.correo && (
+        <p class="font-display text-xl tracking-widest">{sitio.correo}</p>
+      )}
+      {!contactoConfigurado.whatsapp && !contactoConfigurado.correo && (
+        <p class="mt-4 rounded-camill border border-gris-oscuro p-4 text-sm text-gris">
+          Los canales directos de contacto se habilitarán aquí cuando CAMILL configure sus datos
+          oficiales. Mientras tanto, puedes preparar tu solicitud mediante el formulario.
+        </p>
+      )}
+      <div class="mt-6 flex flex-wrap gap-3">
+        {contactoConfigurado.whatsapp && (
+          <Boton
+            href={enlaceWhatsApp("Hola CAMILL, quiero información sobre sus trajes.")}
+            variante="secundario"
+            externo={contactoConfigurado.whatsapp}
+          >
+            WhatsApp
+          </Boton>
+        )}
+        {contactoConfigurado.correo && (
+          <Boton
+            href={enlaceCorreo("Consulta desde la web de CAMILL", "Hola CAMILL,\n\n")}
+            variante="secundario"
+          >
+            Enviar correo
+          </Boton>
+        )}
+        {contactoConfigurado.telefono && (
+          <Boton href={`tel:${sitio.telefono}`} variante="secundario">
+            Llamar
+          </Boton>
+        )}
       </div>
     </Contenedor>
 
     <Contenedor>
-      <h2 class="text-3xl">Horario de atención</h2>
-      <p class="mt-3 text-blanco/90">
-        Pruebas en boutique con cita previa, de lunes a sábado de 10:00 a 19:00.
-      </p>
-      <h3 class="mt-6 text-2xl">Síguenos</h3>
-      <ul class="mt-3 flex flex-wrap gap-4 font-display text-lg tracking-widest">
-        {sitio.redes.map((red) => (
-          <li>
-            <a
-              href={red.href}
-              class="underline underline-offset-4 transition hover:text-negro"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {red.nombre}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <h2 class="text-3xl">Boutique y horario</h2>
+      <p class="mt-3 text-blanco/90">{sitio.horario}.</p>
+      <p class="mt-2 text-blanco/90">{sitio.direccion}.</p>
+      {contactoConfigurado.mapa && (
+        <div class="mt-4">
+          <Boton href={sitio.mapa} variante="secundario" externo>
+            Cómo llegar
+          </Boton>
+        </div>
+      )}
+      {sitio.redes.length > 0 && (
+        <>
+          <h3 class="mt-6 text-2xl">Síguenos</h3>
+          <ul class="mt-3 flex flex-wrap gap-4 font-display text-lg tracking-widest">
+            {sitio.redes.map((red) => (
+              <li>
+                <a
+                  href={red.href}
+                  class="underline underline-offset-4 transition hover:text-negro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {red.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </Contenedor>
   </div>
 </Seccion>

@@ -3,6 +3,7 @@
   Llamado a agendar cita: bloque centrado de cierre con botón hacia Contacto.
 */
 import Boton from "../ui/Boton.astro";
+import { enlaceWhatsApp, contactoConfigurado } from "../../datos/sitio";
 ---
 
 <section id="cita" class="border-b border-gris-oscuro">
@@ -14,8 +15,15 @@ import Boton from "../ui/Boton.astro";
     <p class="mt-5 text-lg text-gris">
       Cuéntanos qué evento tienes en mente y te ayudamos a elegir modelo, color y ajuste.
     </p>
-    <div class="mt-8">
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
       <Boton href="/contacto">Agendar prueba</Boton>
+      <Boton
+        href={enlaceWhatsApp("Hola CAMILL, quiero agendar una prueba en la boutique.")}
+        variante="secundario"
+        externo={contactoConfigurado.whatsapp}
+      >
+        Escribir por WhatsApp
+      </Boton>
     </div>
   </div>
 </section>
