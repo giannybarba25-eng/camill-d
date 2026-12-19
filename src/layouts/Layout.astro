@@ -20,6 +20,18 @@ const { title, description = sitio.descripcion } = Astro.props;
 // Open Graph pide URLs absolutas: se arman con "site" de astro.config.mjs
 const urlActual = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const urlImagen = Astro.site ? new URL("/og-image.png", Astro.site) : undefined;
+
+// Datos estructurados: le dicen a Google, en su formato, quién es la marca.
+// Solo se incluyen los datos reales configurados (correo y redes pueden estar vacíos).
+const datosMarca = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: sitio.nombre,
+  url: Astro.site?.href,
+  logo: Astro.site ? new URL("/icon-192.png", Astro.site).href : undefined,
+  email: sitio.correo || undefined,
+  sameAs: sitio.redes.length ? sitio.redes.map((red) => red.href) : undefined,
+};
 ---
 
 <!doctype html>
@@ -64,7 +76,7 @@ const urlImagen = Astro.site ? new URL("/og-image.png", Astro.site) : undefined;
       crossorigin
     />
     <title>{title}</title>
-
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(datosMarca)} />
     <!-- Activa el estado inicial de las animaciones antes de pintar la página -->
     <script is:inline>
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

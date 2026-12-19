@@ -1,6 +1,7 @@
 ---
 /*
   Encabezado fijo CAMILL: logo, navegación y botón de cita.
+  Responsive: menú desplegable en celular, menú en fila desde 768px.
 */
 import { Image } from "astro:assets";
 import Boton from "./ui/Boton.astro";
@@ -21,8 +22,9 @@ const menu = sitio?.menu ?? [
       <Image src={logo} alt="CAMILL, moda de diseñador" class="h-11 w-auto" loading="eager" />
     </a>
 
+    <!-- Menú de tablet y computadora -->
     <nav aria-label="Principal" class="hidden md:block">
-      <ul class="flex items-center gap-8 font-display text-lg tracking-widest">
+      <ul class="flex items-center gap-5 font-display text-lg tracking-widest lg:gap-8">
         {menu.map((enlace) => (
           <li>
             <a
@@ -41,17 +43,19 @@ const menu = sitio?.menu ?? [
     </nav>
 
     <div class="flex items-center gap-3">
-      <div class="hidden sm:block">
+      <!-- Botón de cita en la barra: de 640 a 767px y desde 1024px -->
+      <div class="hidden sm:max-md:block lg:block">
         <Boton href="/contacto">Agendar cita</Boton>
       </div>
 
-      <details class="relative md:hidden">
-        <summary class="cursor-pointer list-none rounded-camill border border-blanco px-4 py-2 font-display text-lg tracking-widest text-blanco">
+      <!-- Menú de celular (sin "relative" para que se ancle al encabezado completo) -->
+      <details class="md:hidden">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center rounded-camill border border-blanco px-4 font-display text-lg tracking-widest text-blanco [&::-webkit-details-marker]:hidden">
           Menú
         </summary>
         <nav
           aria-label="Principal móvil"
-          class="absolute top-full right-0 left-0 min-w-64 border-b border-gris-oscuro bg-negro"
+          class="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-gris-oscuro bg-negro"
         >
           <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
             {menu.map((enlace) => (
@@ -60,7 +64,7 @@ const menu = sitio?.menu ?? [
                   href={enlace.href}
                   aria-current={Astro.url.pathname === enlace.href ? "page" : undefined}
                   class:list={[
-                    "block rounded-camill px-3 py-2 font-display text-xl tracking-widest text-blanco transition hover:bg-rojo",
+                    "block rounded-camill px-3 py-3 font-display text-xl tracking-widest text-blanco transition hover:bg-rojo",
                     Astro.url.pathname === enlace.href && "bg-rojo",
                   ]}
                 >
@@ -68,7 +72,8 @@ const menu = sitio?.menu ?? [
                 </a>
               </li>
             ))}
-            <li class="pt-2">
+            <!-- Solo en celular pequeño: en 640px o más ya está en la barra -->
+            <li class="pt-2 sm:hidden">
               <Boton href="/contacto">Agendar cita</Boton>
             </li>
           </ul>

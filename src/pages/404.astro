@@ -1,0 +1,21 @@
+---
+/*
+  Página 404: se muestra cuando alguien abre una dirección que no existe.
+  Usa el Layout de CAMILL (encabezado, pie, colores y fuentes) y tiene un solo <h1>.
+*/
+import Layout from "../layouts/Layout.astro";
+import Boton from "../components/ui/Boton.astro";
+---
+
+<Layout title="Página no encontrada | CAMILL">
+  <section class="border-b border-gris-oscuro">
+    <div class="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 md:py-32">
+      <p class="font-display text-base tracking-[0.3em] text-rojo uppercase">Error 404</p>
+      <h1 class="mt-3 text-5xl leading-tight md:text-7xl">Esta página no existe</h1>
+      <p class="mt-5 text-lg text-gris">La dirección está mal escrita o la página ya no está.</p>
+      <div class="mt-10">
+        <Boton href="/">Volver al inicio</Boton>
+      </div>
+    </div>
+  </section>
+</Layout>

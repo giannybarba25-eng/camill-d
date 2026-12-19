@@ -12,18 +12,20 @@ const prendas = ["Polos", "Camisetas", "Hoodies", "Conjuntos deportivos"];
 ---
 
 <Seccion id="casual" etiqueta="Día a día">
-  <div class="grid gap-10 md:grid-cols-2 md:items-center">
+  <div class="grid gap-8 md:grid-cols-2 md:items-center md:gap-10">
     <div class="overflow-hidden rounded-camill" data-revelar data-zoom-out>
       <Image
         src={casual}
         alt="Collage de ocho fotos de hombres y mujeres con prendas casuales CAMILL: polos, camisetas, hoodie negro, vestido negro y conjuntos deportivos en beige."
+        widths={[400, 800, 1200]}
+        sizes="(min-width: 768px) 50vw, 100vw"
         class="w-full rounded-camill border border-gris-oscuro"
       />
     </div>
 
     <div data-revelar>
-      <h2 class="text-4xl leading-tight md:text-6xl">Línea casual</h2>
-      <p class="mt-4 text-lg text-gris">
+      <h2 class="text-4xl leading-tight wrap-break-word sm:text-5xl lg:text-6xl">Línea casual</h2>
+      <p class="mt-4 text-base text-gris sm:text-lg">
         El mismo cuidado de nuestros trajes, en prendas para todos los días. Básicos en negro,
         blanco y beige con el monograma CAMILL bordado.
       </p>
@@ -33,13 +35,14 @@ const prendas = ["Polos", "Camisetas", "Hoodies", "Conjuntos deportivos"];
             "Hola CAMILL, quiero conocer su línea casual (polos, camisetas, hoodies y conjuntos deportivos).",
           )}
           externo={contactoConfigurado.whatsapp}
+          class="w-full sm:w-auto"
         >
           Consultar línea casual
         </Boton>
       </div>
       <ul class="mt-8 grid grid-cols-2 gap-3">
         {prendas.map((prenda) => (
-          <li class="rounded-camill border border-rojo bg-rojo px-4 py-3 text-center font-display text-lg tracking-widest">
+          <li class="rounded-camill border border-rojo bg-rojo px-2 py-3 text-center font-display text-base tracking-wider wrap-break-word sm:px-4 sm:text-lg sm:tracking-widest">
             {prenda}
           </li>
         ))}

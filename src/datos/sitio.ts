@@ -1,12 +1,11 @@
-// Configuración central de CAMILL. Completa los datos reales en .env (ver .env.example).
-// No se publican teléfonos, correos, direcciones ni perfiles ficticios.
-const entorno = import.meta.env;
+// Configuración central de CAMILL.
+// Los datos de contacto están escritos directamente aquí.
 
 export const sitio = {
   nombre: "CAMILL",
   eslogan: "Elegancia en cada detalle.",
   descripcion:
-    "CAMILL, moda de diseñador: trajes de mujer y hombre con cortes precisos, detalles cuidados y asesoría personalizada.",
+    "CAMILL, moda de diseñador: trajes de mujer y hombre con cortes precisos, detalles dorados y asesoría personalizada para tu evento o tu día a día.",
   menu: [
     { texto: "Inicio", href: "/" },
     { texto: "Atelier", href: "/atelier" },
@@ -14,18 +13,16 @@ export const sitio = {
     { texto: "Mujer", href: "/mujer" },
     { texto: "Contacto", href: "/contacto" },
   ],
-  correo: entorno.PUBLIC_CONTACT_EMAIL?.trim() ?? "",
-  whatsapp: (entorno.PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
-  telefono: entorno.PUBLIC_PHONE?.trim() ?? "",
-  direccion:
-    entorno.PUBLIC_ADDRESS?.trim() ??
-    "Atención con cita previa. Consulta nuestros canales de contacto",
-  mapa: entorno.PUBLIC_MAPS_URL?.trim() ?? "",
-  horario: entorno.PUBLIC_BUSINESS_HOURS?.trim() ?? "Atención con cita previa",
+  correo: "giannybarba25@gmail.com",
+  // WhatsApp: código de Ecuador (593) + número sin el 0 inicial. Solo dígitos.
+  whatsapp: "0980306556",
+  telefono: "0980306556",
+  direccion: "Atención con cita previa. Consulta nuestros canales de contacto",
+  mapa: "",
+  horario: "Atención con cita previa",
   redes: [
-    { nombre: "Instagram", href: entorno.PUBLIC_INSTAGRAM_URL?.trim() ?? "" },
-    { nombre: "TikTok", href: entorno.PUBLIC_TIKTOK_URL?.trim() ?? "" },
-    { nombre: "Pinterest", href: entorno.PUBLIC_PINTEREST_URL?.trim() ?? "" },
+    { nombre: "Instagram", href: "https://www.instagram.com/gianny_barba_p" },
+    { nombre: "TikTok", href: "https://www.tiktok.com/@giannybarba" },
   ].filter((red) => red.href),
   pie: `© ${new Date().getFullYear()} CAMILL. Todos los derechos reservados.`,
 };
@@ -37,7 +34,7 @@ export const contactoConfigurado = {
   mapa: Boolean(sitio.mapa),
 };
 
-// Si aún no hay número real, los CTA llevan al formulario interno en lugar de abrir un enlace falso.
+// Si no hubiera número, los CTA llevan al formulario interno en lugar de abrir un enlace falso.
 export function enlaceWhatsApp(mensaje: string): string {
   if (!sitio.whatsapp) {
     return `/contacto?canal=whatsapp&mensaje=${encodeURIComponent(mensaje)}`;

@@ -26,7 +26,7 @@ const trajes = trajesMujer;
   titulo={titulo}
   intro="Cinco colores, un mismo corte: blazer entallado, pantalón recto y detalles dorados con el monograma CAMILL."
 >
-  <ul class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-5" data-revelar-cascada>
+  <ul class="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-5" data-revelar-cascada>
     {trajes.map((traje) => (
       <li class="group overflow-hidden rounded-camill border border-rojo bg-rojo shadow-suave transition duration-200 hover:-translate-y-1 hover:shadow-suave-lg motion-reduce:hover:translate-y-0">
         <div
@@ -35,16 +35,18 @@ const trajes = trajesMujer;
         >
           <Image src={traje.foto} alt={traje.alt} class="aspect-[2/3] w-full object-cover" />
         </div>
-        <div class="p-5">
-          <h3 class="text-2xl">{traje.nombre}</h3>
-          <p class="mt-2 text-sm text-blanco/90">{traje.texto}</p>
+        <div class="p-3 sm:p-5">
+          <h3 class="text-lg leading-tight wrap-break-word sm:text-xl xl:text-2xl">
+            {traje.nombre}
+          </h3>
+          <p class="mt-2 text-xs text-blanco/90 sm:text-sm">{traje.texto}</p>
           <Boton
             href={enlaceWhatsApp(
               `Hola CAMILL, me interesa el traje "${traje.nombre}" de mujer. ¿Me pueden dar más información y agendar una prueba?`,
             )}
             variante="secundario"
             externo={contactoConfigurado.whatsapp}
-            class="mt-4 w-full px-3 py-2 text-base"
+            class="mt-4 min-h-11 w-full px-3 py-2 text-sm sm:text-base"
           >
             Pedir por WhatsApp
           </Boton>
